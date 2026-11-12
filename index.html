@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>COBIELLE · Joyería y Accesorios en León, Gto.</title>
+  <meta name="description" content="COBIELLE, joyería y accesorios en León, Guanajuato: brazaletes de charms, charms, aretes, anillos y collares con acabado de plata .925. Arma tu carrito y pide por WhatsApp.">
+  <meta name="theme-color" content="#FCE7F3">
+  <meta property="og:title" content="COBIELLE · Joyería y Accesorios">
+  <meta property="og:description" content="¿De qué tienes ganas hoy? Brazaletes, charms, aretes, anillos y collares. Pide por WhatsApp.">
+  <meta property="og:image" content="assets/img/portada-pulsera-600.webp">
+  <link rel="icon" href="assets/img/estrella.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="preload" as="image" href="assets/img/portada-pulsera-600.webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/styles.css?v=20261111">
+
+  <script defer src="js/manifest.js?v=20261111"></script>
+  <script defer src="js/main.js?v=20261111"></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalogo">Ir al catálogo</a>
+
+  <!-- Estrella de la marca (se reutiliza en todo el sitio) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 0C12.9 7.1 16.9 11.1 24 12 16.9 12.9 12.9 16.9 12 24 11.1 16.9 7.1 12.9 0 12 7.1 11.1 11.1 7.1 12 0Z"/></symbol>
+    <symbol id="i-bolsa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1 12.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20.5L5 8Z M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-buscar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15Zm5.3-2.2L21 21"/></symbol>
+  </svg>
+
+  <!-- 1 · Barra de avisos -->
+  <div class="avisos" role="region" aria-label="Avisos de la tienda">
+    <ul class="avisos-lista" data-avisos>
+      <li class="is-on"><svg class="ico-star"><use href="#i-estrella"/></svg> Black Friday hasta el 5 de diciembre <svg class="ico-star"><use href="#i-estrella"/></svg></li>
+      <li><span aria-hidden="true">⚡</span> Entrega inmediata en 1 a 2 días hábiles <span aria-hidden="true">⚡</span></li>
+      <li><svg class="ico-star"><use href="#i-estrella"/></svg> Pedidos por catálogo, entrega en hasta 20 días hábiles <svg class="ico-star"><use href="#i-estrella"/></svg></li>
+    </ul>
+  </div>
+
+  <!-- 2 · Encabezado -->
+  <header class="cabecera" data-cabecera>
+    <div class="cabecera-in">
+      <button class="btn-icono menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" data-menu-abrir>
+        <span></span><span></span>
+      </button>
+      <a class="logo" href="#inicio" aria-label="COBIELLE, ir al inicio">
+        <svg class="logo-star"><use href="#i-estrella"/></svg>
+        <span class="logo-txt">COBIELLE<small>Joyería y Accesorios</small></span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#pulsera">Arma tu pulsera</a>
+        <a href="#lector">Busca por foto</a>
+        <a href="#calidad">Calidad</a>
+        <a href="#como-pedir">Cómo pedir</a>
+      </nav>
+      <button class="btn-icono carrito-btn" type="button" aria-label="Abrir carrito" data-carrito-abrir>
+        <svg><use href="#i-bolsa"/></svg>
+        <span class="carrito-num" data-carrito-num aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú lateral (celular) -->
+  <div class="cajon cajon-izq" id="menu" aria-hidden="true" data-menu>
+    <div class="cajon-cab">
+      <span class="cajon-tit"><svg class="ico-star"><use href="#i-estrella"/></svg> Menú</span>
+      <button class="btn-icono" type="button" aria-label="Cerrar menú" data-cerrar><svg><use href="#i-cerrar"/></svg></button>
+    </div>
+    <nav class="menu-lista" aria-label="Menú">
+      <a href="#catalogo">Ver todo el catálogo</a>
+      <p class="menu-grupo">Charms</p>
+      <a href="#catalogo" data-ir-cat="separadores">Charms separadores</a>
+      <a href="#catalogo" data-ir-cat="colgantes">Charms colgantes</a>
+      <a href="#catalogo" data-ir-cat="mini">Mini charms · Beads</a>
+      <a href="#catalogo" data-ir-cat="letras">Letras</a>
+      <a href="#catalogo" data-ir-cat="spacers">Spacers</a>
+      <a href="#catalogo" data-ir-cat="eslabones">Eslabones charms</a>
+      <p class="menu-grupo">Joyería</p>
+      <a href="#catalogo" data-ir-cat="brazaletes">Brazaletes</a>
+      <a href="#catalogo" data-ir-cat="aretes">Aretes y arracadas</a>
+      <a href="#catalogo" data-ir-cat="anillos">Anillos</a>
+      <a href="#catalogo" data-ir-cat="collares">Collares</a>
+      <a href="#catalogo" data-ir-cat="cadenas">Cadenas de seguridad</a>
+      <a href="#catalogo" data-ir-cat="clips">Clips de seguridad</a>
+      <p class="menu-grupo">Más</p>
+      <a href="#pulsera">Arma tu pulsera</a>
+      <a href="#lector">Busca por foto</a>
+      <a href="#calidad">Calidad y materiales</a>
+      <a href="#como-pedir">Cómo pedir</a>
+      <a href="#entregas">Tiempos de entrega</a>
+    </nav>
+  </div>
+  <div class="velo" data-velo hidden></div>
+
+  <main id="inicio">
+    <!-- 3 · Portada -->
+    <section class="portada">
+      <div class="portada-txt">
+        <p class="eyebrow"><svg class="ico-star"><use href="#i-estrella"/></svg> León, Guanajuato · Acabado de plata .925</p>
+        <h1 class="portada-tit">¿De qué tienes <em>ganas</em> hoy?</h1>
+        <p class="portada-sub">Brazaletes, charms, aretes, anillos y collares para contar tu historia pieza por pieza. Elige, arma tu carrito y pídelo por WhatsApp.</p>
+        <div class="portada-cta">
+          <a class="btn btn-primario" href="#catalogo">Ver catálogo</a>
+          <a class="btn btn-linea" href="#pulsera">Arma tu pulsera</a>
+        </div>
+        <ul class="portada-datos">
+          <li><strong data-total-piezas>Miles de</strong> piezas en catálogo</li>
+          <li><strong>1–2 días</strong> entrega inmediata</li>
+        </ul>
+      </div>
+      <figure class="portada-foto">
+        <img src="assets/img/portada-pulsera-600.webp" srcset="assets/img/portada-pulsera-600.webp 600w, assets/img/portada-pulsera.webp 1191w" sizes="(min-width: 960px) 46vw, 92vw" alt="Brazalete con charms en la muñeca" width="600" height="676" fetchpriority="high" loading="eager">
+        <svg class="destello d1" aria-hidden="true"><use href="#i-estrella"/></svg>
+        <svg class="destello d2" aria-hidden="true"><use href="#i-estrella"/></svg>
+        <svg class="destello d3" aria-hidden="true"><use href="#i-estrella"/></svg>
+        <svg class="destello d4" aria-hidden="true"><use href="#i-estrella"/></svg>
+      </figure>
+    </section>
+
+    <div class="separador" aria-hidden="true"><span></span><svg><use href="#i-estrella"/></svg><svg class="sm"><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><span></span></div>
+
+    <!-- 4 · Categorías -->
+    <section class="seccion" id="categorias" aria-labelledby="t-categorias">
+      <header class="seccion-cab revelar">
+        <p class="eyebrow"><svg class="ico-star brilla"><use href="#i-estrella"/></svg> Colecciones</p>
+        <h2 id="t-categorias">Encuentra tu <em>pieza</em></h2>
+      </header>
+      <div class="cats">
+        <a class="cat revelar" href="#catalogo" data-ir-cat="brazaletes"><img src="assets/productos/min/A1.webp" alt="" loading="lazy" width="240" height="240"><span>Brazaletes</span><small>$999</small></a>
+        <a class="cat revelar" href="#catalogo" data-ir-cat="separadores"><img src="assets/productos/min/B9.webp" alt="" loading="lazy" width="240" height="240"><span>Charms separadores</span><small>$399</small></a>
+        <a class="cat revelar" href="#catalogo" data-ir-cat="colgantes"><img src="assets/productos/min/C1.webp" alt="" loading="lazy" width="240" height="240"><span>Charms colgantes</span><small>$399</small></a>
+        <a class="cat revelar" href="#catalogo" data-ir-cat="mini"><img src="assets/productos/min/Y-05.webp" alt="" loading="lazy" width="240" height="240"><span>Mini charms · Beads</span><small>$399</small></a>
+        <a class="cat revelar" href="#catalogo" data-ir-cat="letras"><img src="assets/productos/min/J113.webp" alt="" loading="lazy" width="240" height="240"><span>Letras</span><small>$399</small></a>
+        <a class="cat revelar" href="#catalogo" data-ir-cat="spacers"><img src="assets/productos/min/F1.webp" alt="" loading="lazy" width="240" height="240"><span>Spacers</span><small>$399</small></a>
+        <a class="cat revelar" href="#catalogo" data-ir-cat="eslabones"><img src="assets/productos/min/G1.webp" alt="" loading="lazy" width="240" height="240"><span>Eslabones charms</span><small>$399</small></a>
+        <a class="cat revelar" href="#catalogo" data-ir-cat="aretes"><img src="assets/productos/min/K1.webp" alt="" loading="lazy" width="240" height="240"><span>Aretes y arracadas</span><small>$499</small></a>
+        <a class="cat revelar" href="#catalogo" data-ir-cat="anillos"><img src="assets/productos/min/R1.webp" alt="" loading="lazy" width="240" height="240"><span>Anillos</span><small>$599</small></a>
+        <a class="cat revelar" href="#catalogo" data-ir-cat="collares"><img src="assets/productos/min/N1.webp" alt="" loading="lazy" width="240" height="240"><span>Collares</span><small>$699</small></a>
+        <a class="cat revelar" href="#catalogo" data-ir-cat="cadenas"><img src="assets/productos/min/D1.webp" alt="" loading="lazy" width="240" height="240"><span>Cadenas de seguridad</span><small>$499</small></a>
+        <a class="cat revelar" href="#catalogo" data-ir-cat="clips"><img src="assets/productos/min/E1.webp" alt="" loading="lazy" width="240" height="240"><span>Clips de seguridad</span><small>$499</small></a>
+      </div>
+    </section>
+
+    <!-- 5 · Catálogo -->
+    <section class="seccion seccion-catalogo" id="catalogo" aria-labelledby="t-catalogo">
+      <header class="seccion-cab revelar">
+        <p class="eyebrow"><svg class="ico-star brilla"><use href="#i-estrella"/></svg> Catálogo completo</p>
+        <h2 id="t-catalogo">Todo el <em>catálogo</em></h2>
+        <p class="seccion-sub">Busca por código (por ejemplo C25 o K12) o por nombre. Toca una pieza para verla en grande.</p>
+      </header>
+
+      <div class="herramientas" data-herramientas>
+        <label class="buscador">
+          <svg><use href="#i-buscar"/></svg>
+          <span class="sr-only">Buscar pieza</span>
+          <input type="search" placeholder="Busca por código o nombre…" autocomplete="off" inputmode="search" data-buscar>
+        </label>
+        <label class="orden">
+          <span class="sr-only">Ordenar</span>
+          <select data-orden>
+            <option value="catalogo">Orden del catálogo</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+          </select>
+        </label>
+      </div>
+      <div class="chips" role="tablist" aria-label="Categorías" data-chips>
+        <button class="chip is-on" type="button" data-cat="todas">Todas</button>
+      </div>
+      <p class="conteo" data-conteo aria-live="polite">Cargando catálogo…</p>
+
+      <div class="rejilla" data-rejilla></div>
+      <div class="mas">
+        <button class="btn btn-linea" type="button" data-mas hidden>Ver más piezas</button>
+      </div>
+      <div class="centinela" data-centinela aria-hidden="true"></div>
+      <noscript>
+        <p class="aviso-nojs">Para ver el catálogo completo activa JavaScript en tu navegador, o escríbenos directo por <a href="https://wa.me/524793923816">WhatsApp</a> y te mandamos fotos.</p>
+      </noscript>
+    </section>
+
+    <div class="separador" aria-hidden="true"><span></span><svg><use href="#i-estrella"/></svg><svg class="sm"><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><span></span></div>
+
+    <!-- 6 · Arma tu pulsera -->
+    <section class="seccion pulsera" id="pulsera" aria-labelledby="t-pulsera">
+      <header class="seccion-cab revelar">
+        <p class="eyebrow"><svg class="ico-star brilla"><use href="#i-estrella"/></svg> Hecha a tu medida</p>
+        <h2 id="t-pulsera">Arma tu <em>pulsera</em></h2>
+        <p class="seccion-sub">Elige un brazalete, agrégale charms y mira el total al momento. Cuando te guste, mándala al carrito o directo por WhatsApp.</p>
+      </header>
+
+      <div class="pulsera-caja revelar">
+        <div class="pulsera-pasos">
+          <div class="paso-pulsera">
+            <h3><span class="num">1</span> Elige tu brazalete</h3>
+            <div class="buscador chico"><svg><use href="#i-buscar"/></svg><input type="search" placeholder="Código del brazalete (ej. A12)" data-pb-buscar-base aria-label="Buscar brazalete"></div>
+            <div class="mini-rejilla" data-pb-bases></div>
+          </div>
+          <div class="paso-pulsera">
+            <h3><span class="num">2</span> Agrega charms</h3>
+            <div class="pb-filtros">
+              <select data-pb-cat aria-label="Tipo de charm"></select>
+              <div class="buscador chico"><svg><use href="#i-buscar"/></svg><input type="search" placeholder="Código o nombre" data-pb-buscar aria-label="Buscar charm"></div>
+            </div>
+            <div class="mini-rejilla" data-pb-charms></div>
+            <button class="btn-texto" type="button" data-pb-mas>Ver más charms</button>
+          </div>
+        </div>
+
+        <aside class="pulsera-resumen" aria-label="Tu pulsera">
+          <h3>Tu pulsera</h3>
+          <div class="pulsera-vista" data-pb-vista aria-hidden="true"></div>
+          <ul class="pb-lista" data-pb-lista><li class="vacio">Aún no eliges brazalete.</li></ul>
+          <p class="pb-total">Total estimado <strong data-pb-total>$0</strong></p>
+          <div class="pb-acciones">
+            <button class="btn btn-primario" type="button" data-pb-carrito disabled>Agregar todo al carrito</button>
+            <button class="btn btn-wa" type="button" data-pb-wa disabled><svg><use href="#i-wa"/></svg> Enviar por WhatsApp</button>
+            <button class="btn-texto" type="button" data-pb-limpiar>Empezar de nuevo</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7 · Lector de fotos -->
+    <section class="seccion lector" id="lector" aria-labelledby="t-lector">
+      <div class="lector-caja revelar">
+        <div class="lector-txt">
+          <p class="eyebrow"><svg class="ico-star brilla"><use href="#i-estrella"/></svg> Busca por foto</p>
+          <h2 id="t-lector">¿Viste una pieza que te <em>encantó</em>?</h2>
+          <p>Sube la foto de una pieza o de tu pulsera. Nuestra asistente la describe y te sugiere categorías y piezas parecidas del catálogo.</p>
+          <label class="subir">
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" data-lector-archivo>
+            <span class="btn btn-primario">Subir foto</span>
+            <small>JPG, PNG o WEBP · máximo 8 MB</small>
+          </label>
+          <p class="nota">La foto solo se usa para darte sugerencias y no se guarda en la tienda.</p>
+        </div>
+        <div class="lector-resultado" data-lector-resultado aria-live="polite">
+          <div class="lector-vacio">
+            <svg class="ico-grande brilla"><use href="#i-estrella"/></svg>
+            <p>Aquí verás la descripción y las piezas sugeridas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="separador" aria-hidden="true"><span></span><svg><use href="#i-estrella"/></svg><svg class="sm"><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><span></span></div>
+
+    <!-- 8 · Calidad y materiales -->
+    <section class="seccion calidad" id="calidad" aria-labelledby="t-calidad">
+      <div class="calidad-caja revelar">
+        <p class="eyebrow"><svg class="ico-star brilla"><use href="#i-estrella"/></svg> Calidad y materiales</p>
+        <h2 id="t-calidad">Calidad y elegancia en <em>cada pieza</em></h2>
+        <p class="calidad-txt">Nuestras piezas son elaboradas con un acabado de plata .925. Nuestros productos reciben una aleación de cobre y rodio en su interior. Para los productos dorados y rosas, reciben un baño especial en tono oro y oro rosa.</p>
+        <ul class="tonos">
+          <li><span class="tono plata"></span> Plata .925</li>
+          <li><span class="tono oro"></span> Tono oro</li>
+          <li><span class="tono rosa"></span> Tono oro rosa</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9 · Cómo pedir -->
+    <section class="seccion" id="como-pedir" aria-labelledby="t-pedir">
+      <header class="seccion-cab revelar">
+        <p class="eyebrow"><svg class="ico-star brilla"><use href="#i-estrella"/></svg> Fácil y rápido</p>
+        <h2 id="t-pedir">Cómo <em>pedir</em></h2>
+      </header>
+      <ol class="pasos">
+        <li class="revelar"><svg class="paso-star"><use href="#i-estrella"/></svg><span class="paso-num">01</span><h3>Elige tus piezas</h3><p>Explora el catálogo y agrega a tu carrito las piezas que te gusten.</p></li>
+        <li class="revelar"><svg class="paso-star"><use href="#i-estrella"/></svg><span class="paso-num">02</span><h3>Envía tu carrito por WhatsApp</h3><p>Con un toque se arma el mensaje con códigos, cantidades y total estimado.</p></li>
+        <li class="revelar"><svg class="paso-star"><use href="#i-estrella"/></svg><span class="paso-num">03</span><h3>Confirma y recibe</h3><p>Te confirmamos disponibilidad, forma de pago y entrega. ¡Y a lucirla!</p></li>
+      </ol>
+    </section>
+
+    <!-- 10 · Tiempos de entrega -->
+    <section class="seccion entregas" id="entregas" aria-labelledby="t-entregas">
+      <header class="seccion-cab revelar">
+        <p class="eyebrow"><svg class="ico-star brilla"><use href="#i-estrella"/></svg> Tiempos de entrega</p>
+        <h2 id="t-entregas">¿Cuándo llega <em>tu pedido</em>?</h2>
+      </header>
+      <div class="entregas-grid">
+        <article class="entrega revelar">
+          <p class="entrega-dato">1–2</p>
+          <h3>Entrega inmediata</h3>
+          <p>En 1 a 2 días hábiles para las piezas que tenemos disponibles.</p>
+        </article>
+        <article class="entrega revelar">
+          <p class="entrega-dato">≤ 20</p>
+          <h3>Pedidos por catálogo</h3>
+          <p>Entrega en hasta 20 días hábiles para piezas que se piden por catálogo.</p>
+        </article>
+      </div>
+      <p class="entregas-nota revelar">Al enviarnos tu pedido te confirmamos cuáles piezas son de entrega inmediata.</p>
+    </section>
+
+    <!-- Avisos de promociones (opcional) -->
+    <section class="seccion promos" id="promos" aria-labelledby="t-promos">
+      <div class="promos-caja revelar">
+        <h2 id="t-promos">Entérate primero de las <em>promociones</em></h2>
+        <p>Déjanos tu WhatsApp o correo y te avisamos de promociones y piezas nuevas. Solo lo usamos para eso y puedes pedir que lo borremos cuando quieras.</p>
+        <form class="promos-form" data-lead novalidate>
+          <label><span class="sr-only">Tu nombre</span><input name="nombre" type="text" placeholder="Tu nombre" maxlength="60" autocomplete="given-name"></label>
+          <label><span class="sr-only">WhatsApp o correo</span><input name="contacto" type="text" placeholder="WhatsApp o correo" maxlength="120" required autocomplete="email"></label>
+          <label class="check"><input name="acepto" type="checkbox" required> Acepto recibir avisos de COBIELLE. <a href="aviso-privacidad.html">Aviso de privacidad</a></label>
+          <button class="btn btn-primario" type="submit">Quiero los avisos</button>
+          <p class="form-msg" data-lead-msg aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12 · Pie -->
+  <footer class="pie">
+    <div class="pie-in">
+      <div class="pie-marca">
+        <a class="logo" href="#inicio"><svg class="logo-star"><use href="#i-estrella"/></svg><span class="logo-txt">COBIELLE<small>Joyería y Accesorios</small></span></a>
+        <p>León, Guanajuato · Pedidos por WhatsApp</p>
+      </div>
+      <div class="pie-col">
+        <h3>Síguenos</h3>
+        <!-- Cambia los enlaces (#) por los de las redes de COBIELLE -->
+        <ul class="redes">
+          <li><a href="#" data-red="instagram" rel="noopener" target="_blank">Instagram</a></li>
+          <li><a href="#" data-red="facebook" rel="noopener" target="_blank">Facebook</a></li>
+          <li><a href="#" data-red="tiktok" rel="noopener" target="_blank">TikTok</a></li>
+          <li><a href="https://wa.me/524793923816" rel="noopener" target="_blank">WhatsApp</a></li>
+        </ul>
+      </div>
+      <div class="pie-col">
+        <h3>Información</h3>
+        <ul>
+          <li><a href="#como-pedir">Cómo pedir</a></li>
+          <li><a href="#entregas">Tiempos de entrega</a></li>
+          <li><a href="aviso-privacidad.html">Aviso de privacidad</a></li>
+          <li><a href="creditos.html">Créditos de imágenes</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="pie-legal">© <span data-anio>2026</span> COBIELLE · Joyería y Accesorios. Precios en pesos mexicanos; el total del carrito es estimado y se confirma por WhatsApp.</p>
+  </footer>
+
+  <!-- 11 · Botones flotantes -->
+  <div class="flotantes">
+    <button class="flot flot-chat" type="button" aria-label="Hablar con Estrellita, la asesora de COBIELLE" data-chat-abrir>
+      <svg><use href="#i-estrella"/></svg><span>Estrellita</span>
+    </button>
+    <a class="flot flot-wa" href="https://wa.me/524793923816?text=Hola%20COBIELLE%2C%20quiero%20informes%20%E2%9C%A8" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-wa-flotante>
+      <svg><use href="#i-wa"/></svg>
+    </a>
+  </div>
+
+  <!-- Ficha de producto -->
+  <dialog class="ficha" data-ficha aria-labelledby="ficha-nombre">
+    <button class="btn-icono ficha-cerrar" type="button" aria-label="Cerrar" data-ficha-cerrar><svg><use href="#i-cerrar"/></svg></button>
+    <div class="ficha-in">
+      <div class="ficha-foto" data-ficha-foto></div>
+      <div class="ficha-info">
+        <p class="ficha-cat" data-ficha-cat></p>
+        <h2 id="ficha-nombre" data-ficha-nombre></h2>
+        <p class="ficha-codigo">Código <strong data-ficha-codigo></strong></p>
+        <p class="ficha-precio" data-ficha-precio></p>
+        <p class="ficha-medidas" data-ficha-medidas></p>
+        <div class="cantidad" data-ficha-cant>
+          <button type="button" aria-label="Menos" data-menos>−</button>
+          <output data-valor>1</output>
+          <button type="button" aria-label="Más" data-mas-uno>+</button>
+        </div>
+        <button class="btn btn-primario btn-ancho" type="button" data-ficha-agregar>Agregar al carrito</button>
+        <a class="btn btn-wa btn-ancho" href="#" target="_blank" rel="noopener" data-ficha-wa><svg><use href="#i-wa"/></svg> Preguntar por esta pieza en WhatsApp</a>
+        <p class="ficha-nota">Acabado de plata .925. Disponibilidad y tiempo de entrega se confirman por WhatsApp.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Carrito lateral -->
+  <div class="cajon cajon-der" id="carrito" aria-hidden="true" role="dialog" aria-labelledby="t-carrito" data-carrito>
+    <div class="cajon-cab">
+      <h2 class="cajon-tit" id="t-carrito"><svg class="ico-star"><use href="#i-estrella"/></svg> Tu carrito</h2>
+      <button class="btn-icono" type="button" aria-label="Cerrar carrito" data-cerrar><svg><use href="#i-cerrar"/></svg></button>
+    </div>
+    <ul class="carrito-lista" data-carrito-lista></ul>
+    <div class="carrito-pie">
+      <p class="carrito-total"><span>Total estimado</span><strong data-carrito-total>$0</strong></p>
+      <button class="btn btn-wa btn-ancho" type="button" data-carrito-enviar><svg><use href="#i-wa"/></svg> Enviar pedido por WhatsApp</button>
+      <button class="btn-texto" type="button" data-carrito-vaciar>Vaciar carrito</button>
+      <p class="carrito-nota">No se cobra nada aquí: te confirmamos todo por WhatsApp.</p>
+    </div>
+  </div>
+
+  <!-- Asistente Estrellita -->
+  <section class="chat" aria-label="Estrellita, asesora de COBIELLE" aria-hidden="true" data-chat>
+    <header class="chat-cab">
+      <span class="chat-avatar"><svg><use href="#i-estrella"/></svg></span>
+      <div><strong>Estrellita</strong><small>Asesora de joyería de COBIELLE</small></div>
+      <button class="btn-icono" type="button" aria-label="Cerrar chat" data-chat-cerrar><svg><use href="#i-cerrar"/></svg></button>
+    </header>
+    <div class="chat-msgs" data-chat-msgs aria-live="polite">
+      <div class="msg bot">¡Hola! Soy Estrellita ✨ Te ayudo a elegir piezas, resolver dudas de materiales, precios y entregas, o encontrar el regalo perfecto. ¿Qué buscas hoy?</div>
+    </div>
+    <div class="chat-sug" data-chat-sug>
+      <button type="button">Busco un regalo de $1,000</button>
+      <button type="button">¿De qué material son?</button>
+      <button type="button">¿Cuánto tarda mi pedido?</button>
+    </div>
+    <form class="chat-form" data-chat-form>
+      <label class="sr-only" for="chat-in">Escribe tu pregunta</label>
+      <input id="chat-in" type="text" maxlength="400" placeholder="Escribe tu pregunta…" autocomplete="off">
+      <button class="btn btn-primario" type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>
