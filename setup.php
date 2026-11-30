@@ -32,9 +32,13 @@ if ($lista && isset($_GET['probar'])) {
   $_SERVER['SCRIPT_FILENAME'] = __FILE__;   // ia-comun.php solo se carga desde otro archivo
   require __DIR__ . '/ia-comun.php';
   header('Content-Type: text/html; charset=utf-8');
+  // Límite para que nadie gaste la cuota con esta prueba: 2 por minuto, 10 al día por persona, 20 al día en total
+  if (limite('prueba', 2, 10, 20)) { $prueba = ['ok' => false, 'intentos' => ['Límite de pruebas alcanzado, intenta más tarde.'], 'disponibles' => []]; }
+  else {
   $r = gemini(leer($OUT, $IN), ['contents' => [['role' => 'user', 'parts' => [['text' => 'Responde solo: hola']]]],
     'generationConfig' => ['maxOutputTokens' => 20, 'thinkingConfig' => ['thinkingBudget' => 0]]], ['gemini-flash-lite-latest', 'gemini-flash-latest'], 20);
   $prueba = ['ok' => $r !== '', 'intentos' => $GLOBALS['GEMINI_DIAG'], 'disponibles' => array_slice(modelos_disponibles(leer($OUT, $IN)), 0, 8)];
+  }
 }
 $msg = ''; $tono = '';
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
