@@ -2,7 +2,7 @@
 
 Tienda en línea del negocio real **COBIELLE** (León, Guanajuato). Las clientas ven el catálogo completo (4,956 piezas), arman su carrito y mandan el pedido por WhatsApp con un **folio** que queda guardado en una **base de datos MySQL**. No hay pago en línea.
 
-- **Integrantes:** _[PENDIENTE: individual o nombres de hasta 3 integrantes]_
+- **Integrantes:** [TU NOMBRE COMPLETO] · León Muñoz
 - **Encargada del negocio:** Zai · WhatsApp **479 392 3816** (https://wa.me/524793923816)
 - **Repositorio:** https://github.com/christianmacgac/cobielle-web
 - **Dominio:** _[PENDIENTE: se publica en Hostinger]_
