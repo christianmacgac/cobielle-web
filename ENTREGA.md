@@ -2,7 +2,7 @@
 
 | Dato | Valor |
 |---|---|
-| **Integrantes** | [TU NOMBRE COMPLETO] · León Muñoz |
+| **Integrantes** | Christian Gael Macías García · León Muñoz |
 | **Negocio** | COBIELLE · Joyería y Accesorios (León, Guanajuato) |
 | **Encargada / contacto** | Zai · WhatsApp 479 392 3816 · https://wa.me/524793923816 |
 | **Repositorio GitHub** | https://github.com/christianmacgac/cobielle-web |
@@ -14,7 +14,7 @@
 |---|---|---|
 | 1 | Sitio web / tienda en línea de un negocio real (COBIELLE) | ✅ |
 | 2 | Base de datos MySQL (`database/schema.sql`, `api/*.php` con PDO) | ✅ código listo · ⚠️ falta probarla conectada (se prueba al publicar en Hostinger) |
-| 3 | Equipo (2 integrantes) | ✅ [TU NOMBRE COMPLETO] y León Muñoz |
+| 3 | Equipo (2 integrantes) | ✅ Christian Gael Macías García y León Muñoz |
 | 4 | Contacto (WhatsApp) de la encargada, Zai | ✅ sección Contacto, pie de página y botón flotante |
 | 5 | Código ordenado y comentado en español | ✅ |
 | 6 | Entrega por fases, guardada en GitHub | ✅ Fase 1 en GitHub; panel de administración (Fase 2) pendiente |
