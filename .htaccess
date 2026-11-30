@@ -96,7 +96,7 @@
 # </IfModule>
 
 # ----- COBIELLE: archivos privados que nunca se deben poder abrir -----
-<FilesMatch "^(config\.php|secret_config\.php|gemini_api_key\.php|cobielle_contactos\.csv|README\.md|\.gitignore)$">
+<FilesMatch "^(instalado\.lock|config\.php|secret_config\.php|gemini_api_key\.php|cobielle_contactos\.csv|README\.md|\.gitignore)$">
   Require all denied
 </FilesMatch>
 <FilesMatch "\.(py|sh|pdf|log)$">

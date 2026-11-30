@@ -21,3 +21,4 @@ __pycache__/
 
 # Datos de conexión a la base de datos (NUNCA se suben)
 config.php
+instalado.lock
