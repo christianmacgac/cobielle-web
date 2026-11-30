@@ -604,24 +604,59 @@
     });
   }
 
-  /* ---------- Avisos de promociones ---------- */
-  function initLead() {
-    var f = $("[data-lead]"); if (!f) return;
-    var msg = $("[data-lead-msg]");
+  /* ---------- Formulario de contacto (se guarda en MySQL por api/contacto.php) ---------- */
+  function confeti() {
+    if (reduced) return;
+    for (var i = 0; i < 24; i++) {
+      var e = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      e.setAttribute("class", "confeti");
+      e.innerHTML = '<use href="#i-estrella"/>';
+      e.style.left = (50 + (Math.random() - .5) * 30) + "vw"; e.style.top = "55vh";
+      e.style.color = ["#C2185B", "#F9A8D4", "#FBCFE8"][i % 3];
+      document.body.appendChild(e);
+      var dx = (Math.random() - .5) * 600, dy = -200 - Math.random() * 300;
+      var an = e.animate([{ transform: "translate(0,0) scale(.4) rotate(0)", opacity: 1 },
+        { transform: "translate(" + dx + "px," + dy + "px) scale(1) rotate(" + (Math.random() * 360) + "deg)", opacity: 1, offset: .6 },
+        { transform: "translate(" + dx * 1.2 + "px," + (dy + 300) + "px) scale(.6) rotate(360deg)", opacity: 0 }],
+        { duration: 1600 + Math.random() * 600, easing: "cubic-bezier(.16,1,.3,1)" });
+      an.onfinish = (function (el) { return function () { el.remove(); }; })(e);
+    }
+  }
+  function initContacto() {
+    var f = $("[data-contacto]"); if (!f) return;
+    var msg = $("[data-contacto-msg]"), wa = $("[data-contacto-wa]");
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      var contacto = f.contacto.value.trim();
-      if (!contacto) { msg.textContent = "Escribe tu WhatsApp o correo."; return; }
-      if (!f.acepto.checked) { msg.textContent = "Marca la casilla para aceptar los avisos."; return; }
-      if (location.protocol === "file:") { msg.textContent = "Esto funciona cuando la web está publicada."; return; }
+      var datos = {
+        nombre: f.nombre.value.trim(), whatsapp: f.whatsapp.value.replace(/\D/g, ""),
+        correo: f.correo.value.trim(), tipo: f.tipo.value, mensaje: f.mensaje.value.trim(),
+        acepto: f.acepto.checked, sitio_web: f.sitio_web.value
+      };
+      // Validación en la página (el servidor vuelve a validar)
+      var err = [];
+      if (datos.nombre.length < 2) err.push("tu nombre");
+      if (datos.whatsapp.length < 10) err.push("un WhatsApp de 10 dígitos");
+      if (datos.correo && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(datos.correo)) err.push("un correo válido");
+      if (datos.mensaje.length < 5) err.push("tu mensaje");
+      if (err.length) { msg.textContent = "Falta " + err.join(", ") + "."; return; }
+      if (!datos.acepto) { msg.textContent = "Para enviar, acepta el aviso de privacidad."; return; }
       msg.textContent = "Enviando…";
-      fetch("lead.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nombre: f.nombre.value.trim(), contacto: contacto, consent: true }) })
+      var boton = f.querySelector("button[type=submit]"); boton.disabled = true;
+      fetch("api/contacto.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) })
         .then(function (r) { return r.json(); })
-        .then(function (d) {
-          if (d && d.ok) { msg.textContent = "¡Listo! Te avisaremos de las próximas promociones ✨"; f.reset(); }
-          else msg.textContent = d && d.reason === "contacto" ? "Revisa tu WhatsApp (10 dígitos) o tu correo." : "No se pudo guardar. Escríbenos por WhatsApp.";
+        .then(function (r) {
+          if (!r || !r.ok) throw new Error((r && r.error) || "");
+          msg.textContent = "¡Gracias, " + datos.nombre + "! Recibimos tu mensaje y te escribiremos por WhatsApp ✨";
+          wa.href = waLink("Hola COBIELLE ✨ Soy " + datos.nombre + ", les acabo de escribir por la página: " + datos.mensaje.slice(0, 300));
+          wa.hidden = false;
+          confeti();
+          f.reset();
         })
-        .catch(function () { msg.textContent = "No se pudo guardar. Escríbenos por WhatsApp."; });
+        .catch(function (er) {
+          msg.textContent = (er && er.message && er.message.indexOf("JSON") === -1 && er.message) || "No se pudo enviar. Escríbenos por WhatsApp.";
+          wa.href = waLink("Hola COBIELLE ✨ Soy " + datos.nombre + ". " + datos.mensaje.slice(0, 300)); wa.hidden = false;
+        })
+        .finally(function () { boton.disabled = false; });
     });
   }
 
@@ -640,9 +675,8 @@
     safe(initPulsera, "pulsera");
     safe(initLector, "lector");
     safe(initChat, "chat");
-    safe(initLead, "lead");
+    safe(initContacto, "contacto");
     safe(initVarios, "varios");
-    safe(cargarDatos, "datos");
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

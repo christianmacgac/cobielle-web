@@ -316,6 +316,24 @@ svg use { fill: currentColor; }
 .check a { color: var(--acento); text-decoration: underline; }
 .form-msg { font-size: .88rem; min-height: 1.4em; }
 
+.contacto-caja { display: grid; gap: 18px; }
+.contacto-zai { background: linear-gradient(170deg, var(--rosa-100), var(--blanco)); border: 1px solid var(--rosa-200); border-radius: 24px; padding: 24px; display: grid; gap: 10px; align-content: start; justify-items: start; }
+.contacto-zai h3 { font-size: 1.9rem; }
+.contacto-zai p { color: var(--tinta-suave); }
+.contacto-form { background: var(--blanco); border: 1px solid var(--rosa-100); border-radius: 24px; padding: 22px; display: grid; gap: 12px; }
+.contacto-form label { display: grid; gap: 6px; font-size: .86rem; color: var(--tinta-suave); }
+.contacto-form input, .contacto-form select, .contacto-form textarea { width: 100%; min-height: 46px; border: 1px solid var(--rosa-200); border-radius: 14px; padding: 10px 14px; background: var(--blanco); font-size: 16px; color: var(--tinta); }
+.contacto-form textarea { resize: vertical; }
+.contacto-form input:focus, .contacto-form select:focus, .contacto-form textarea:focus { outline: 0; border-color: var(--acento); box-shadow: 0 0 0 4px var(--rosa-50); }
+.contacto-form .check { display: flex; }
+.contacto-form .check input { width: auto; min-height: 0; }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.carrito-form { display: grid; gap: 8px; }
+.carrito-form input { width: 100%; min-height: 46px; border: 1px solid var(--rosa-200); border-radius: 999px; padding: 0 16px; font-size: 16px; }
+.carrito-form input:focus { outline: 0; border-color: var(--acento); }
+.carrito-nota a { color: var(--acento); text-decoration: underline; }
+.confeti { position: fixed; z-index: 130; width: 16px; height: 16px; color: var(--acento); pointer-events: none; }
+
 /* Pie */
 .pie { background: var(--rosa-50); border-top: 1px solid var(--rosa-100); margin-top: 40px; padding: 50px var(--gutter) calc(110px + env(safe-area-inset-bottom)); }
 .pie-in { max-width: var(--ancho); margin: 0 auto; display: grid; gap: 30px; }
@@ -394,6 +412,9 @@ svg use { fill: currentColor; }
   .pb-filtros { grid-template-columns: 200px 1fr; }
 }
 @media (min-width: 720px) {
+  .contacto-caja { grid-template-columns: 1fr 2fr; align-items: start; }
+  .contacto-form { grid-template-columns: 1fr 1fr; }
+  .contacto-form .ancho { grid-column: 1 / -1; }
   .ficha-in { grid-template-columns: 1.05fr 1fr; }
   .ficha-foto { aspect-ratio: 1; }
   .ficha-info { padding: 40px 34px; }

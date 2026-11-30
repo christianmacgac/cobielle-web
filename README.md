@@ -1,4 +1,48 @@
-# COBIELLE · Joyería y Accesorios
+# COBIELLE · Joyería y Accesorios — Proyecto final
+
+Tienda en línea del negocio real **COBIELLE** (León, Guanajuato). Las clientas ven el catálogo completo (4,956 piezas), arman su carrito y mandan el pedido por WhatsApp con un **folio** que queda guardado en una **base de datos MySQL**. No hay pago en línea.
+
+- **Integrantes:** _[PENDIENTE: individual o nombres de hasta 3 integrantes]_
+- **Encargada del negocio:** Zai · WhatsApp **479 392 3816** (https://wa.me/524793923816)
+- **Repositorio:** https://github.com/christianmacgac/cobielle-web
+- **Dominio:** _[PENDIENTE: se publica en Hostinger]_
+
+## Cómo funciona la base de datos (MySQL)
+
+```
+ categorias 1 ──── * productos 1 ──── * pedido_detalle * ──── 1 pedidos
+ (id, nombre,         (id, codigo, nombre,    (pedido_id, producto_id,      (id, folio, nombre,
+  slug, precio_base,   categoria_id, precio,   codigo, precio_unitario,      telefono, total,
+  orden)               imagen, disponible,     cantidad, subtotal)           estado, fecha)
+                       entrega, fecha_alta)
+
+ mensajes_contacto (nombre, whatsapp, correo, tipo, mensaje, acepto_privacidad, fecha)
+ usuarios_admin    (usuario, nombre, password_hash cifrado, ultimo_acceso)
+```
+
+- **categorias → productos:** cada pieza pertenece a una categoría (llave foránea `categoria_id`).
+- **pedidos → pedido_detalle → productos:** un pedido tiene varias piezas; cada renglón guarda la cantidad y el precio de ese momento.
+- El catálogo, el buscador y los filtros se piden a `api/productos.php`, que consulta MySQL **por páginas de 24**.
+- Al tocar «Enviar pedido por WhatsApp», `api/pedido.php` guarda el pedido (en una transacción), genera el folio `COB-00001` y el mensaje de WhatsApp lo incluye. **Los precios se toman de la base**, no del navegador.
+- El formulario de contacto se guarda con `api/contacto.php` en `mensajes_contacto`.
+- Todas las consultas usan **PDO con consultas preparadas** (protección contra inyección SQL).
+
+## Instalación
+
+1. Crear una base MySQL (en Hostinger: *Bases de datos → MySQL*).
+2. En phpMyAdmin importar, en este orden: `database/schema.sql` y `database/datos_iniciales.sql`.
+3. Copiar `config.example.php` como `config.php` y poner los datos de la base. (`config.php` no se sube a GitHub.)
+4. Cargar el catálogo: `php database/importar_catalogo.php` (lee `database/catalogo.json`).
+5. Subir los archivos al hosting.
+
+## Uso de IA
+
+Este proyecto se hizo con ayuda de inteligencia artificial, como lo permite el curso:
+- **Claude Code (Anthropic):** diseño, programación, extracción de las fotos del catálogo PDF, base de datos y documentación.
+- **Google Gemini:** motor del asistente «Estrellita» y de «Busca por foto» dentro de la página (la clave vive solo en el servidor).
+
+---
+
 
 Página web de la tienda COBIELLE (León, Guanajuato). Las clientas ven el catálogo completo (casi 5,000 piezas con su foto), arman su carrito y mandan el pedido por WhatsApp. No hay pago en línea.
 
@@ -21,7 +65,8 @@ Incluye:
 | `css/styles.css` | Colores, letras y diseño |
 | `js/manifest.js` | **Datos de la tienda:** WhatsApp, precios por categoría y avisos |
 | `js/main.js` | Funcionamiento: catálogo, carrito, pulsera, chat |
-| `datos/productos.json` | **Lista de piezas** del catálogo |
+| `database/` | Base de datos: `schema.sql`, `datos_iniciales.sql`, `importar_catalogo.php` y `catalogo.json` |
+| `api/` | Archivos PHP que leen y guardan en MySQL |
 | `assets/productos/` | Fotos de las piezas (grande) y `min/` (miniatura), con el código como nombre |
 | `knowledge.php` | Lo que sabe Estrellita (precios, materiales, entregas) |
 | `setup.php` | Página para pegar la clave de la IA (una sola vez) |

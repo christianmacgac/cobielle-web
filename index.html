@@ -15,10 +15,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
   <link rel="preload" as="image" href="assets/img/portada-pulsera-600.webp" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=20261111">
+  <link rel="stylesheet" href="css/styles.css?v=20261130">
 
-  <script defer src="js/manifest.js?v=20261111"></script>
-  <script defer src="js/main.js?v=20261111"></script>
+  <script defer src="js/manifest.js?v=20261130"></script>
+  <script defer src="js/main.js?v=20261130"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalogo">Ir al catálogo</a>
@@ -57,6 +57,7 @@
         <a href="#lector">Busca por foto</a>
         <a href="#calidad">Calidad</a>
         <a href="#como-pedir">Cómo pedir</a>
+        <a href="#contacto">Contacto</a>
       </nav>
       <button class="btn-icono carrito-btn" type="button" aria-label="Abrir carrito" data-carrito-abrir>
         <svg><use href="#i-bolsa"/></svg>
@@ -93,6 +94,7 @@
       <a href="#calidad">Calidad y materiales</a>
       <a href="#como-pedir">Cómo pedir</a>
       <a href="#entregas">Tiempos de entrega</a>
+      <a href="#contacto">Contacto</a>
     </nav>
   </div>
   <div class="velo" data-velo hidden></div>
@@ -299,17 +301,39 @@
       <p class="entregas-nota revelar">Al enviarnos tu pedido te confirmamos cuáles piezas son de entrega inmediata.</p>
     </section>
 
-    <!-- Avisos de promociones (opcional) -->
-    <section class="seccion promos" id="promos" aria-labelledby="t-promos">
-      <div class="promos-caja revelar">
-        <h2 id="t-promos">Entérate primero de las <em>promociones</em></h2>
-        <p>Déjanos tu WhatsApp o correo y te avisamos de promociones y piezas nuevas. Solo lo usamos para eso y puedes pedir que lo borremos cuando quieras.</p>
-        <form class="promos-form" data-lead novalidate>
-          <label><span class="sr-only">Tu nombre</span><input name="nombre" type="text" placeholder="Tu nombre" maxlength="60" autocomplete="given-name"></label>
-          <label><span class="sr-only">WhatsApp o correo</span><input name="contacto" type="text" placeholder="WhatsApp o correo" maxlength="120" required autocomplete="email"></label>
-          <label class="check"><input name="acepto" type="checkbox" required> Acepto recibir avisos de COBIELLE. <a href="aviso-privacidad.html">Aviso de privacidad</a></label>
-          <button class="btn btn-primario" type="submit">Quiero los avisos</button>
-          <p class="form-msg" data-lead-msg aria-live="polite"></p>
+    <!-- 11 · Contacto y pedidos especiales (formulario que se guarda en MySQL) -->
+    <section class="seccion contacto" id="contacto" aria-labelledby="t-contacto">
+      <header class="seccion-cab revelar">
+        <p class="eyebrow"><svg class="ico-star brilla"><use href="#i-estrella"/></svg> Contacto</p>
+        <h2 id="t-contacto">Contacto y <em>pedidos especiales</em></h2>
+        <p class="seccion-sub">¿Tienes una duda, quieres cotizar un pedido especial o comprar por mayoreo? Escríbenos y te respondemos por WhatsApp.</p>
+      </header>
+      <div class="contacto-caja revelar">
+        <aside class="contacto-zai">
+          <h3>Atiende Zai</h3>
+          <p>Encargada de COBIELLE · León, Guanajuato</p>
+          <a class="btn btn-primario" href="https://wa.me/524793923816" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> WhatsApp 479 392 3816</a>
+          <p class="nota">Respuesta por WhatsApp en horario de atención.</p>
+        </aside>
+        <form class="contacto-form" data-contacto novalidate>
+          <label>Nombre *<input name="nombre" type="text" maxlength="80" autocomplete="name" required></label>
+          <label>WhatsApp *<input name="whatsapp" type="tel" maxlength="15" inputmode="tel" autocomplete="tel" placeholder="10 dígitos" required></label>
+          <label>Correo (opcional)<input name="correo" type="email" maxlength="120" autocomplete="email"></label>
+          <label>¿Qué necesitas? *
+            <select name="tipo" required>
+              <option value="duda">Tengo una duda</option>
+              <option value="cotizacion">Cotización de pedido especial</option>
+              <option value="mayoreo">Compra por mayoreo</option>
+              <option value="otro">Otro</option>
+            </select>
+          </label>
+          <label class="ancho">Mensaje *<textarea name="mensaje" rows="4" maxlength="2000" required></textarea></label>
+          <!-- Campo trampa contra robots: las personas no lo ven -->
+          <label class="trampa" aria-hidden="true">No llenar<input name="sitio_web" type="text" tabindex="-1" autocomplete="off"></label>
+          <label class="check ancho"><input name="acepto" type="checkbox" required> Acepto el <a href="aviso-privacidad.html" target="_blank">aviso de privacidad</a>.</label>
+          <button class="btn btn-primario ancho" type="submit">Enviar mensaje</button>
+          <p class="form-msg ancho" data-contacto-msg aria-live="polite"></p>
+          <a class="btn btn-wa ancho" href="#" target="_blank" rel="noopener" data-contacto-wa hidden><svg><use href="#i-wa"/></svg> Continuar por WhatsApp</a>
         </form>
       </div>
     </section>
@@ -320,7 +344,7 @@
     <div class="pie-in">
       <div class="pie-marca">
         <a class="logo" href="#inicio"><svg class="logo-star"><use href="#i-estrella"/></svg><span class="logo-txt">COBIELLE<small>Joyería y Accesorios</small></span></a>
-        <p>León, Guanajuato · Pedidos por WhatsApp</p>
+        <p>León, Guanajuato · Encargada: Zai<br>WhatsApp: <a href="https://wa.me/524793923816">479 392 3816</a></p>
       </div>
       <div class="pie-col">
         <h3>Síguenos</h3>
@@ -337,6 +361,7 @@
         <ul>
           <li><a href="#como-pedir">Cómo pedir</a></li>
           <li><a href="#entregas">Tiempos de entrega</a></li>
+          <li><a href="#contacto">Contacto y pedidos especiales</a></li>
           <li><a href="aviso-privacidad.html">Aviso de privacidad</a></li>
           <li><a href="creditos.html">Créditos de imágenes</a></li>
         </ul>
