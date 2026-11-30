@@ -59,12 +59,12 @@ function clave_gemini() {
 // Llamada a Gemini (capa gratuita). Recorre modelos si uno falla. Devuelve el texto o ''.
 function gemini($key, $payload, $modelos, $timeout = 30) {
   foreach ($modelos as $m) {
-    $url = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($m) . ':generateContent?key=' . urlencode($key);
+    $url = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($m) . ':generateContent';
     $ch = curl_init($url);
     curl_setopt_array($ch, [
       CURLOPT_RETURNTRANSFER => true,
       CURLOPT_POST           => true,
-      CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
+      CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'x-goog-api-key: ' . $key],  // clave en encabezado, no en la URL
       CURLOPT_POSTFIELDS     => json_encode($payload, JSON_UNESCAPED_UNICODE),
       CURLOPT_TIMEOUT        => $timeout,
     ]);

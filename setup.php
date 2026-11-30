@@ -17,8 +17,9 @@ function guardar($out, $in, $k) {
 }
 function validar($k) {
   if (!function_exists('curl_init')) return false;
-  $ch = curl_init('https://generativelanguage.googleapis.com/v1beta/models?key=' . urlencode($k));
-  curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20]);
+  // La clave va en un encabezado (sirve para los dos formatos de clave)
+  $ch = curl_init('https://generativelanguage.googleapis.com/v1beta/models');
+  curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_HTTPHEADER => ['x-goog-api-key: ' . $k]]);
   $r = curl_exec($ch); $c = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
   return $r !== false && $c === 200;
 }
@@ -29,7 +30,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
   if ($lista) { $msg = 'La clave ya está activada. Por seguridad no se puede cambiar desde aquí.'; $tono = 'info'; }
   else {
     $k = trim((string) ($_POST['clave'] ?? ''));
-    if ($k === '' || strpos($k, 'AIza') !== 0 || !preg_match('/^[A-Za-z0-9_\-]{30,60}$/', $k)) { $msg = 'La clave debe empezar con «AIza». Revísala y vuelve a pegarla.'; $tono = 'warn'; }
+    // Google entrega claves que empiezan con «AIza» (formato clásico) o con «AQ.» (formato nuevo)
+    if ($k === '' || !(strpos($k, 'AIza') === 0 || strpos($k, 'AQ.') === 0) || !preg_match('/^[A-Za-z0-9_.\-]{30,200}$/', $k)) { $msg = 'La clave debe empezar con «AIza» o «AQ.». Revísala y vuelve a pegarla.'; $tono = 'warn'; }
     elseif (!validar($k)) { $msg = 'Google no reconoció esa clave. Revisa que la copiaste completa.'; $tono = 'warn'; }
     elseif (guardar($OUT, $IN, $k)) { $lista = true; $msg = '¡Listo! Estrellita y el lector de fotos ya están activados ✨'; $tono = 'ok'; }
     else { $msg = 'La clave es válida pero no se pudo guardar. Avísale a quien administra el hosting.'; $tono = 'warn'; }
@@ -67,11 +69,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     <p>Pega aquí la clave gratuita de la IA de Google. Se guarda en el servidor y nunca se muestra a las clientas.</p>
     <ol>
       <li>Entra a <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> con tu cuenta de Google.</li>
-      <li>Toca «Crear clave de API» y cópiala (empieza con <b>AIza</b>).</li>
+      <li>Toca «Crear clave de API» y cópiala (empieza con <b>AIza</b> o <b>AQ.</b>).</li>
       <li>Pégala abajo y toca «Activar».</li>
     </ol>
     <form method="post" autocomplete="off">
-      <input name="clave" type="password" placeholder="AIza..." required aria-label="Clave de la IA">
+      <input name="clave" type="password" placeholder="AIza… o AQ.…" required aria-label="Clave de la IA">
       <button type="submit">Activar</button>
     </form>
   <?php else: ?>
