@@ -53,7 +53,7 @@ $payload = [
   'generationConfig' => ['temperature' => 0.2, 'maxOutputTokens' => 500, 'responseMimeType' => 'application/json', 'thinkingConfig' => ['thinkingBudget' => 0]],
 ];
 
-$t = gemini($key, $payload, ['gemini-2.5-flash', 'gemini-2.5-flash-lite'], 45);
+$t = gemini($key, $payload, ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.8-flash'], 45);
 if ($t === '') falla('ia');
 
 $t = trim(preg_replace('/^```(?:json)?|```$/i', '', trim($t)));

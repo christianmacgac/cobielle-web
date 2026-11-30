@@ -33,7 +33,7 @@ if ($lista && isset($_GET['probar'])) {
   require __DIR__ . '/ia-comun.php';
   header('Content-Type: text/html; charset=utf-8');
   $r = gemini(leer($OUT, $IN), ['contents' => [['role' => 'user', 'parts' => [['text' => 'Responde solo: hola']]]],
-    'generationConfig' => ['maxOutputTokens' => 20, 'thinkingConfig' => ['thinkingBudget' => 0]]], ['gemini-2.5-flash-lite', 'gemini-2.5-flash'], 20);
+    'generationConfig' => ['maxOutputTokens' => 20, 'thinkingConfig' => ['thinkingBudget' => 0]]], ['gemini-flash-lite-latest', 'gemini-flash-latest'], 20);
   $prueba = ['ok' => $r !== '', 'intentos' => $GLOBALS['GEMINI_DIAG'], 'disponibles' => array_slice(modelos_disponibles(leer($OUT, $IN)), 0, 8)];
 }
 $msg = ''; $tono = '';

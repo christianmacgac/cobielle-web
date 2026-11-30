@@ -77,7 +77,7 @@ function modelos_disponibles($key) {
     // Solo modelos "flash" de texto que sirvan para generar respuestas
     if (!in_array('generateContent', $metodos, true)) continue;
     if (strpos($nombre, 'flash') === false) continue;
-    if (preg_match('/image|tts|live|audio|embedding|exp/i', $nombre)) continue;
+    if (preg_match('/image|tts|live|audio|embedding|exp|omni/i', $nombre)) continue;  // omni: sin cuota en la versión gratis
     $lista[] = $nombre;
   }
   // Primero los estables (sin "preview"), los más nuevos al principio

@@ -46,6 +46,6 @@ $payload = [
   ],
 ];
 
-$r = gemini($key, $payload, ['gemini-2.5-flash-lite', 'gemini-2.5-flash']);
+$r = gemini($key, $payload, ['gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-flash-latest']);
 if ($r === '') responder("Ahorita no puedo responder ✨ Escríbenos por WhatsApp y con gusto te ayudamos: $WA");
 responder(trim($r));
