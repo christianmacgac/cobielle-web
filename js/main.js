@@ -45,44 +45,23 @@
     toastT = setTimeout(function () { t.classList.remove("is-on"); }, 2400);
   }
 
-  /* ---------- Datos del catálogo ---------- */
-  var PIEZAS = [];
-  var POR_ID = {};
-  var listos = [];
-  function alCargar(fn) { if (PIEZAS.length) fn(); else listos.push(fn); }
+  /* ---------- Datos del catálogo (se leen de MySQL por medio de api/productos.php) ---------- */
+  var POR_ID = {};   // piezas ya descargadas, por código (para la ficha y el carrito)
 
-  function prepararDatos(json) {
-    var lista = (json && json.piezas) || [];
-    lista.forEach(function (p, i) {
-      var c = CAT[p.categoria] || {};
-      if (!p.precio) p.precio = c.precio || 399;
-      if (p.id !== p.codigo) { p.codigo = p.id; p.nombre = ""; } // códigos repetidos en el catálogo (ej. K418-2)
-      if (!p.nombre) p.nombre = (c.uno ? c.uno + " " : "") + p.codigo;
-      p.orden = i;
-      p.buscar = norm(p.codigo + " " + p.nombre + " " + (c.nombre || "") + " " + (p.medidas || ""));
-      POR_ID[p.id] = p;
-    });
-    PIEZAS = lista;
-    listos.splice(0).forEach(function (fn) { safe(fn, "alCargar"); });
-  }
-
-  function cargarDatos() {
-    var falla = function () {
-      // Respaldo para cuando la página se abre directo desde la computadora (sin servidor)
-      var s = document.createElement("script");
-      s.src = "datos/productos-respaldo.js";
-      s.onload = function () { prepararDatos(window.__PRODUCTOS__); };
-      s.onerror = function () {
-        var c = $("[data-conteo]");
-        if (c) c.innerHTML = 'No pudimos cargar el catálogo. Escríbenos por <a href="' + waLink("Hola COBIELLE, quiero ver el catálogo ✨") + '">WhatsApp</a>.';
-      };
-      document.head.appendChild(s);
-    };
-    if (!window.fetch || location.protocol === "file:") return falla();
-    fetch("datos/productos.json?v=20261111")
+  // Pide piezas al servidor. params: categoria, q, orden, pagina, por_pagina, tono
+  function api(params) {
+    var qs = Object.keys(params).filter(function (k) { return params[k] !== "" && params[k] != null; })
+      .map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
+    return fetch("api/productos.php?" + qs)
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(prepararDatos)
-      .catch(falla);
+      .then(function (d) {
+        (d.piezas || []).forEach(function (p) {
+          var c = CAT[p.categoria] || {};
+          if (!p.nombre) p.nombre = (c.uno ? c.uno + " " : "") + p.codigo;
+          POR_ID[p.id] = p;
+        });
+        return d;
+      });
   }
 
   /* ---------- Barra de avisos ---------- */
@@ -146,29 +125,8 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { cerrarCajones(); cerrarChat(); } });
   }
 
-  /* ---------- Catálogo ---------- */
-  var estado = { cat: "todas", q: "", orden: "catalogo", mostrados: 0, lista: [] };
-
-  function filtrar() {
-    var q = norm(estado.q);
-    var palabras = q ? q.split(" ") : [];
-    var codigoExacto = q.replace(/\s/g, "").toUpperCase();
-    var r = PIEZAS.filter(function (p) {
-      if (estado.cat !== "todas" && p.categoria !== estado.cat) return false;
-      for (var i = 0; i < palabras.length; i++) if (p.buscar.indexOf(palabras[i]) === -1) return false;
-      return true;
-    });
-    if (estado.orden === "precio-asc") r.sort(function (a, b) { return a.precio - b.precio || a.orden - b.orden; });
-    else if (estado.orden === "precio-desc") r.sort(function (a, b) { return b.precio - a.precio || a.orden - b.orden; });
-    // Si escribe un código exacto (C25), esa pieza va primero
-    if (codigoExacto) {
-      var ix = -1;
-      for (var j = 0; j < r.length; j++) if (r[j].codigo.toUpperCase() === codigoExacto || r[j].id.toUpperCase() === codigoExacto) { ix = j; break; }
-      if (ix > 0) r.unshift(r.splice(ix, 1)[0]);
-    }
-    estado.lista = r;
-    estado.mostrados = 0;
-  }
+  /* ---------- Catálogo (búsqueda, filtros y orden los hace el servidor) ---------- */
+  var estado = { cat: "todas", q: "", orden: "catalogo", pagina: 0, total: 0, mostrados: 0, peticion: 0 };
 
   function tarjeta(p) {
     return '<article class="prod" data-id="' + esc(p.id) + '">' +
@@ -179,26 +137,42 @@
       '<button class="prod-agregar" type="button" data-agregar="' + esc(p.id) + '" aria-label="Agregar ' + esc(p.nombre) + ' al carrito">+</button></div></div></article>';
   }
 
+  // Trae la siguiente página del servidor y la agrega a la rejilla
   function pintarMas() {
-    var rej = $("[data-rejilla]");
-    var sig = estado.lista.slice(estado.mostrados, estado.mostrados + POR_PAGINA);
-    rej.insertAdjacentHTML("beforeend", sig.map(tarjeta).join(""));
-    estado.mostrados += sig.length;
-    var quedan = estado.lista.length - estado.mostrados;
     var btn = $("[data-mas]");
-    btn.hidden = quedan <= 0;
-    btn.textContent = "Ver más piezas (" + quedan.toLocaleString("es-MX") + ")";
+    var mia = estado.peticion;
+    btn.disabled = true;
+    return api({ categoria: estado.cat, q: estado.q, orden: estado.orden, pagina: estado.pagina + 1, por_pagina: POR_PAGINA })
+      .then(function (d) {
+        if (mia !== estado.peticion) return;          // llegó tarde una búsqueda vieja
+        estado.pagina = d.pagina; estado.total = d.total;
+        $("[data-rejilla]").insertAdjacentHTML("beforeend", d.piezas.map(tarjeta).join(""));
+        estado.mostrados += d.piezas.length;
+        var quedan = d.total - estado.mostrados;
+        btn.hidden = quedan <= 0;
+        btn.textContent = "Ver más piezas (" + quedan.toLocaleString("es-MX") + ")";
+        return d;
+      })
+      .catch(function () {
+        $("[data-conteo]").innerHTML = 'No pudimos cargar el catálogo. Escríbenos por <a href="' + waLink("Hola COBIELLE, quiero ver el catálogo ✨") + '">WhatsApp</a>.';
+      })
+      .finally(function () { btn.disabled = false; });
   }
 
+  // Empieza una búsqueda nueva desde la página 1
   function pintarCatalogo() {
-    filtrar();
+    estado.peticion++; estado.pagina = 0; estado.mostrados = 0;
     $("[data-rejilla]").innerHTML = "";
-    var n = estado.lista.length;
-    var nombreCat = estado.cat === "todas" ? "en todo el catálogo" : "en " + (CAT[estado.cat] || {}).nombre;
-    $("[data-conteo]").textContent = n === 0
-      ? "No encontramos piezas con esa búsqueda. Prueba con otro código o pregúntanos por WhatsApp."
-      : n.toLocaleString("es-MX") + (n === 1 ? " pieza " : " piezas ") + nombreCat;
-    pintarMas();
+    $("[data-conteo]").textContent = "Buscando piezas…";
+    return pintarMas().then(function (d) {
+      if (!d) return;
+      var n = d.total;
+      var nombreCat = estado.cat === "todas" ? "en todo el catálogo" : "en " + (CAT[estado.cat] || {}).nombre;
+      $("[data-conteo]").textContent = n === 0
+        ? "No encontramos piezas con esa búsqueda. Prueba con otro código o pregúntanos por WhatsApp."
+        : n.toLocaleString("es-MX") + (n === 1 ? " pieza " : " piezas ") + nombreCat;
+      return d;
+    });
   }
 
   function elegirCategoria(k, desplazar) {
@@ -209,7 +183,7 @@
       c.setAttribute("aria-selected", on ? "true" : "false");
       if (on && c.scrollIntoView && desplazar !== false) c.scrollIntoView({ block: "nearest", inline: "center", behavior: reduced ? "auto" : "smooth" });
     });
-    alCargar(pintarCatalogo);
+    pintarCatalogo();
   }
 
   function initCatalogo() {
@@ -225,27 +199,26 @@
     $("[data-buscar]").addEventListener("input", function () {
       var v = this.value;
       clearTimeout(t);
-      t = setTimeout(function () { estado.q = v; alCargar(pintarCatalogo); }, 160);
+      t = setTimeout(function () { estado.q = v.trim(); pintarCatalogo(); }, 250);
     });
-    $("[data-orden]").addEventListener("change", function () { estado.orden = this.value; alCargar(pintarCatalogo); });
+    $("[data-orden]").addEventListener("change", function () { estado.orden = this.value; pintarCatalogo(); });
     $("[data-mas]").addEventListener("click", pintarMas);
 
-    // Carga al bajar (solo cuando la persona ya pidió "ver más" una vez, para no cargar de más)
+    // Carga al bajar (después de tocar "Ver más" una vez)
     var auto = false;
     $("[data-mas]").addEventListener("click", function () { auto = true; });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (ent) {
-        if (auto && ent[0].isIntersecting && !$("[data-mas]").hidden) pintarMas();
+        var b = $("[data-mas]");
+        if (auto && ent[0].isIntersecting && !b.hidden && !b.disabled) pintarMas();
       }, { rootMargin: "600px 0px" }).observe($("[data-centinela]"));
     }
 
-    // Enlaces a categorías desde tarjetas y menú
     document.addEventListener("click", function (e) {
       var a = e.target.closest("[data-ir-cat]");
       if (a) elegirCategoria(a.getAttribute("data-ir-cat"), true);
     });
 
-    // Clicks en la rejilla
     $("[data-rejilla]").addEventListener("click", function (e) {
       var v = e.target.closest("[data-ver]");
       if (v) return abrirFicha(v.getAttribute("data-ver"));
@@ -253,13 +226,9 @@
       if (a) { agregar(a.getAttribute("data-agregar"), 1, a); a.classList.add("ok"); a.textContent = "✓"; setTimeout(function () { a.classList.remove("ok"); a.textContent = "+"; }, 1400); }
     });
 
-    alCargar(function () {
+    pintarCatalogo().then(function (d) {
       var tp = $("[data-total-piezas]");
-      if (tp) tp.textContent = "+" + (Math.floor(PIEZAS.length / 100) * 100).toLocaleString("es-MX");
-      pintarCatalogo();
-      // Abrir ficha si el enlace trae #pieza-C25
-      var m = location.hash.match(/^#pieza-(.+)$/);
-      if (m && POR_ID[decodeURIComponent(m[1])]) abrirFicha(decodeURIComponent(m[1]));
+      if (d && tp) tp.textContent = "+" + (Math.floor(d.total / 100) * 100).toLocaleString("es-MX");
     });
   }
 
@@ -339,12 +308,13 @@
     $("[data-carrito-enviar]").disabled = !carrito.length;
   }
 
-  function mensajePedido() {
-    var l = ["Hola COBIELLE ✨ Quiero hacer este pedido:", ""];
-    carrito.forEach(function (it, i) {
-      l.push((i + 1) + ". " + it.nombre + " (" + it.codigo + ") x" + it.cant + " = " + dinero(it.precio * it.cant));
+  // Mensaje de WhatsApp con el folio que regresó la base de datos
+  function mensajePedido(r, nombre) {
+    var l = ["Hola COBIELLE ✨ Soy " + nombre + ". Quiero hacer este pedido:", "Folio: " + r.folio, ""];
+    r.piezas.forEach(function (it, i) {
+      l.push((i + 1) + ". " + it.nombre + " (" + it.codigo + ") x" + it.cantidad + " = " + dinero(it.subtotal));
     });
-    l.push("", "Piezas: " + piezasCarrito(), "Total estimado: " + dinero(totalCarrito()) + " MXN", "", "¿Me confirman disponibilidad y tiempo de entrega? ¡Gracias!");
+    l.push("", "Total estimado: " + dinero(r.total) + " MXN", "", "¿Me confirman disponibilidad y tiempo de entrega? ¡Gracias!");
     return l.join("\n");
   }
 
@@ -360,10 +330,45 @@
       if (e.target.closest("[data-quitar]")) carrito.splice(carrito.indexOf(it), 1);
       guardarCarrito(); pintarCarrito();
     });
-    $("[data-carrito-enviar]").addEventListener("click", function () {
+
+    // Enviar: 1) valida nombre y teléfono, 2) guarda el pedido en MySQL, 3) abre WhatsApp con el folio
+    $("[data-carrito-form]").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = this, msg = $("[data-carrito-msg]");
+      var nombre = f.nombre.value.trim(), tel = f.telefono.value.replace(/\D/g, "");
       if (!carrito.length) return;
-      window.open(waLink(mensajePedido()), "_blank", "noopener");
+      if (nombre.length < 2) { msg.textContent = "Escribe tu nombre."; f.nombre.focus(); return; }
+      if (tel.length < 10) { msg.textContent = "Escribe tu teléfono a 10 dígitos."; f.telefono.focus(); return; }
+      try { localStorage.setItem("cobielle_datos", JSON.stringify({ nombre: nombre, telefono: tel })); } catch (er) {}
+      // Se abre la pestaña de inmediato (si se abre después, el celular la bloquea)
+      var ventana = window.open("", "_blank");
+      msg.textContent = "Guardando tu pedido…";
+      var btn = $("[data-carrito-enviar]"); btn.disabled = true;
+      fetch("api/pedido.php", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre: nombre, telefono: tel, piezas: carrito.map(function (it) { return { codigo: it.id, cantidad: it.cant }; }) })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (!r || !r.ok) throw new Error((r && r.error) || "error");
+          var url = waLink(mensajePedido(r, nombre));
+          if (ventana) ventana.location.href = url; else location.href = url;
+          msg.textContent = "¡Pedido " + r.folio + " guardado! Termina de enviarlo en WhatsApp.";
+          carrito = []; guardarCarrito(); pintarCarrito();
+        })
+        .catch(function (er) {
+          if (ventana) ventana.close();
+          msg.textContent = (er && er.message && er.message !== "error" && er.message.indexOf("JSON") === -1) ? er.message : "No pudimos guardar tu pedido. Intenta de nuevo o escríbenos por WhatsApp.";
+        })
+        .finally(function () { btn.disabled = !carrito.length; });
     });
+    // Rellena nombre y teléfono si ya los había escrito antes
+    try {
+      var g = JSON.parse(localStorage.getItem("cobielle_datos") || "{}");
+      var f = $("[data-carrito-form]");
+      if (g.nombre) f.nombre.value = g.nombre;
+      if (g.telefono) f.telefono.value = g.telefono;
+    } catch (er) {}
     $("[data-carrito-vaciar]").addEventListener("click", function () {
       if (!carrito.length || !confirm("¿Vaciar el carrito?")) return;
       carrito = []; guardarCarrito(); pintarCarrito();
@@ -432,7 +437,7 @@
       l.push("", "Total estimado: " + dinero(totalPulsera()) + " MXN", "", "¿Me ayudan a confirmarla?");
       window.open(waLink(l.join("\n")), "_blank", "noopener");
     });
-    alCargar(function () { pintarBases(); pintarCharms(); });
+    pintarBases(); pintarCharms();
   }
   function piezasPulsera() {
     var r = [];
@@ -445,15 +450,15 @@
     return '<button class="mini' + (on ? " is-on" : "") + '" type="button" data-id="' + esc(p.id) + '" aria-label="' + esc(p.nombre) + " " + dinero(p.precio) + '">' + imgMin(p) + "<b>" + esc(p.codigo) + "</b></button>";
   }
   function pintarBases() {
-    var q = norm(pb.qBase);
-    var r = PIEZAS.filter(function (p) { return p.categoria === "brazaletes" && (!q || p.buscar.indexOf(q) > -1); }).slice(0, 24);
-    $("[data-pb-bases]").innerHTML = r.length ? r.map(function (p) { return mini(p, p.id === pb.base); }).join("") : "<p>No hay brazaletes con ese código.</p>";
+    api({ categoria: "brazaletes", q: pb.qBase.trim(), por_pagina: 24 }).then(function (d) {
+      $("[data-pb-bases]").innerHTML = d.piezas.length ? d.piezas.map(function (p) { return mini(p, p.id === pb.base); }).join("") : "<p>No hay brazaletes con ese código.</p>";
+    }).catch(function () { $("[data-pb-bases]").innerHTML = "<p>No se pudieron cargar los brazaletes.</p>"; });
   }
   function pintarCharms() {
-    var q = norm(pb.q);
-    var todos = PIEZAS.filter(function (p) { return p.categoria === pb.cat && (!q || p.buscar.indexOf(q) > -1); });
-    $("[data-pb-charms]").innerHTML = todos.slice(0, pb.n).map(function (p) { return mini(p, false); }).join("") || "<p>Sin resultados.</p>";
-    $("[data-pb-mas]").hidden = todos.length <= pb.n;
+    api({ categoria: pb.cat, q: pb.q.trim(), por_pagina: Math.min(60, pb.n) }).then(function (d) {
+      $("[data-pb-charms]").innerHTML = d.piezas.map(function (p) { return mini(p, false); }).join("") || "<p>Sin resultados.</p>";
+      $("[data-pb-mas]").hidden = d.total <= pb.n || pb.n >= 60;
+    }).catch(function () { $("[data-pb-charms]").innerHTML = "<p>No se pudieron cargar los charms.</p>"; });
   }
   function pintarResumen() {
     var ul = $("[data-pb-lista]");
@@ -525,17 +530,17 @@
     var res = $("[data-lector-resultado]");
     var cats = (d.categorias || []).filter(function (k) { return CAT[k]; });
     var tono = d.tono;
-    // Piezas sugeridas: de las categorías sugeridas, primero las del mismo tono
-    var sug = [];
-    cats.forEach(function (k) {
-      var deCat = PIEZAS.filter(function (p) { return p.categoria === k && p.foto; });
-      var mismoTono = tono ? deCat.filter(function (p) { return p.tono === tono; }) : [];
-      var base = mismoTono.length >= 4 ? mismoTono : deCat;
-      // muestra variada (no siempre las primeras)
-      var paso = Math.max(1, Math.floor(base.length / 4));
-      for (var i = 0; i < base.length && sug.length < 8; i += paso) sug.push(base[i]);
+    // Piezas sugeridas: se piden al servidor por categoría (y tono, si la IA lo detectó)
+    Promise.all(cats.map(function (k) {
+      return api({ categoria: k, tono: tono || "", por_pagina: 4 }).catch(function () { return { piezas: [] }; });
+    })).then(function (rs) {
+      var sug = [];
+      rs.forEach(function (d) { d.piezas.forEach(function (p) { if (p.foto && sug.length < 8) sug.push(p); }); });
+      pintarLector(d, url, cats, sug);
     });
-    sug = sug.slice(0, 8);
+  }
+  function pintarLector(d, url, cats, sug) {
+    var res = $("[data-lector-resultado]");
     var html = '<img class="preview" src="' + url + '" alt="Tu foto">';
     html += "<h3>" + esc(d.titulo || "Esto es lo que vemos") + "</h3>";
     if (d.descripcion) html += "<p>" + esc(d.descripcion) + "</p>";

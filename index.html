@@ -387,9 +387,14 @@
     <ul class="carrito-lista" data-carrito-lista></ul>
     <div class="carrito-pie">
       <p class="carrito-total"><span>Total estimado</span><strong data-carrito-total>$0</strong></p>
-      <button class="btn btn-wa btn-ancho" type="button" data-carrito-enviar><svg><use href="#i-wa"/></svg> Enviar pedido por WhatsApp</button>
+      <form class="carrito-form" data-carrito-form novalidate>
+        <label><span class="sr-only">Tu nombre</span><input name="nombre" type="text" placeholder="Tu nombre" maxlength="80" autocomplete="name" required></label>
+        <label><span class="sr-only">Tu teléfono</span><input name="telefono" type="tel" placeholder="Tu teléfono (10 dígitos)" maxlength="15" autocomplete="tel" inputmode="tel" required></label>
+        <button class="btn btn-wa btn-ancho" type="submit" data-carrito-enviar><svg><use href="#i-wa"/></svg> Enviar pedido por WhatsApp</button>
+        <p class="form-msg" data-carrito-msg aria-live="polite"></p>
+      </form>
       <button class="btn-texto" type="button" data-carrito-vaciar>Vaciar carrito</button>
-      <p class="carrito-nota">No se cobra nada aquí: te confirmamos todo por WhatsApp.</p>
+      <p class="carrito-nota">No se cobra nada aquí: guardamos tu pedido con un folio y te confirmamos todo por WhatsApp. <a href="aviso-privacidad.html">Aviso de privacidad</a></p>
     </div>
   </div>
 
