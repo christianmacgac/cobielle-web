@@ -5,7 +5,7 @@ Tienda en línea del negocio real **COBIELLE** (León, Guanajuato). Las clientas
 - **Integrantes:** Christian Gael Macías García · León Muñoz
 - **Encargada del negocio:** Zai · WhatsApp **479 392 3816** (https://wa.me/524793923816)
 - **Repositorio:** https://github.com/christianmacgac/cobielle-web
-- **Dominio:** _[PENDIENTE: se publica en Hostinger]_
+- **Dominio:** https://cozy-palevioletred-snail-09.hostingersite.com
 
 ## Cómo funciona la base de datos (MySQL)
 
