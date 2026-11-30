@@ -25,6 +25,17 @@ function validar($k) {
 }
 
 $lista = leer($OUT, $IN) !== '';
+
+// Prueba de diagnóstico: setup.php?probar=1 muestra si la IA responde (nunca muestra la clave)
+$prueba = null;
+if ($lista && isset($_GET['probar'])) {
+  $_SERVER['SCRIPT_FILENAME'] = __FILE__;   // ia-comun.php solo se carga desde otro archivo
+  require __DIR__ . '/ia-comun.php';
+  header('Content-Type: text/html; charset=utf-8');
+  $r = gemini(leer($OUT, $IN), ['contents' => [['role' => 'user', 'parts' => [['text' => 'Responde solo: hola']]]],
+    'generationConfig' => ['maxOutputTokens' => 20, 'thinkingConfig' => ['thinkingBudget' => 0]]], ['gemini-2.5-flash-lite', 'gemini-2.5-flash'], 20);
+  $prueba = ['ok' => $r !== '', 'intentos' => $GLOBALS['GEMINI_DIAG'], 'disponibles' => array_slice(modelos_disponibles(leer($OUT, $IN)), 0, 8)];
+}
 $msg = ''; $tono = '';
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
   if ($lista) { $msg = 'La clave ya está activada. Por seguridad no se puede cambiar desde aquí.'; $tono = 'info'; }
@@ -78,6 +89,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     </form>
   <?php else: ?>
     <p>Todo listo. Por seguridad, ya puedes borrar el archivo <b>setup.php</b> del hosting.</p>
+  <?php endif; ?>
+  <?php if ($prueba !== null): ?>
+    <div class="msg <?php echo $prueba['ok'] ? 'ok' : 'warn'; ?>">Prueba de la IA: <?php echo $prueba['ok'] ? 'responde ✓' : 'no responde'; ?></div>
+    <pre style="white-space:pre-wrap;font-size:.8rem;color:#6E5F67"><?php echo htmlspecialchars(implode("\n", $prueba['intentos']) . "\nModelos disponibles: " . implode(', ', $prueba['disponibles'])); ?></pre>
   <?php endif; ?>
   <?php if ($msg): ?><div class="msg <?php echo $tono; ?>"><?php echo htmlspecialchars($msg, ENT_QUOTES, 'UTF-8'); ?></div><?php endif; ?>
 </main>

@@ -56,25 +56,78 @@ function clave_gemini() {
   return ($k === '' || $k === 'TU_CLAVE_AQUI') ? '' : $k;
 }
 
-// Llamada a Gemini (capa gratuita). Recorre modelos si uno falla. Devuelve el texto o ''.
-function gemini($key, $payload, $modelos, $timeout = 30) {
-  foreach ($modelos as $m) {
-    $url = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($m) . ':generateContent';
-    $ch = curl_init($url);
-    curl_setopt_array($ch, [
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_POST           => true,
-      CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'x-goog-api-key: ' . $key],  // clave en encabezado, no en la URL
-      CURLOPT_POSTFIELDS     => json_encode($payload, JSON_UNESCAPED_UNICODE),
-      CURLOPT_TIMEOUT        => $timeout,
-    ]);
-    $resp = curl_exec($ch);
-    $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
-    if ($resp === false || $code >= 400) { @error_log("[cobielle] $m http $code " . substr((string) $resp, 0, 200)); continue; }
-    $d = json_decode($resp, true);
-    $t = $d['candidates'][0]['content']['parts'][0]['text'] ?? '';
-    if ($t !== '') return $t;
+// Registro de intentos (solo códigos y mensajes de Google, nunca la clave), para diagnosticar
+$GLOBALS['GEMINI_DIAG'] = [];
+
+// Pide a Google la lista de modelos disponibles para esta clave (se guarda 12 horas)
+function modelos_disponibles($key) {
+  $cache = sys_get_temp_dir() . '/cobielle_modelos_' . md5($key) . '.json';
+  if (is_file($cache) && filemtime($cache) > time() - 43200) {
+    $l = json_decode((string) @file_get_contents($cache), true);
+    if (is_array($l)) return $l;
   }
+  $ch = curl_init('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200');
+  curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_HTTPHEADER => ['x-goog-api-key: ' . $key]]);
+  $r = curl_exec($ch); curl_close($ch);
+  $d = json_decode((string) $r, true);
+  $lista = [];
+  foreach (($d['models'] ?? []) as $m) {
+    $nombre = str_replace('models/', '', (string) ($m['name'] ?? ''));
+    $metodos = $m['supportedGenerationMethods'] ?? [];
+    // Solo modelos "flash" de texto que sirvan para generar respuestas
+    if (!in_array('generateContent', $metodos, true)) continue;
+    if (strpos($nombre, 'flash') === false) continue;
+    if (preg_match('/image|tts|live|audio|embedding|exp/i', $nombre)) continue;
+    $lista[] = $nombre;
+  }
+  // Primero los estables (sin "preview"), los más nuevos al principio
+  usort($lista, function ($x, $y) {
+    $px = strpos($x, 'preview') !== false; $py = strpos($y, 'preview') !== false;
+    if ($px !== $py) return $px ? 1 : -1;
+    return strcmp($y, $x);
+  });
+  @file_put_contents($cache, json_encode($lista));
+  return $lista;
+}
+
+// Una llamada a un modelo. Regresa [texto, código HTTP, mensaje de error]
+function gemini_una($key, $modelo, $payload, $timeout) {
+  $ch = curl_init('https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($modelo) . ':generateContent');
+  curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST           => true,
+    CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'x-goog-api-key: ' . $key],  // clave en encabezado, no en la URL
+    CURLOPT_POSTFIELDS     => json_encode($payload, JSON_UNESCAPED_UNICODE),
+    CURLOPT_TIMEOUT        => $timeout,
+  ]);
+  $resp = curl_exec($ch);
+  $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+  $err  = curl_error($ch);
+  curl_close($ch);
+  $d = json_decode((string) $resp, true);
+  $texto = $d['candidates'][0]['content']['parts'][0]['text'] ?? '';
+  $msg = $err ?: (string) ($d['error']['message'] ?? ($texto === '' ? 'respuesta vacía' : ''));
+  return [$texto, $code, mb_substr($msg, 0, 160)];
+}
+
+// Llamada a Gemini (capa gratuita). Prueba los modelos indicados; si ninguno responde,
+// usa los modelos que Google tenga disponibles para la clave. Devuelve el texto o ''.
+function gemini($key, $payload, $modelos, $timeout = 30) {
+  $probados = [];
+  $intentar = function ($m) use ($key, $payload, $timeout, &$probados) {
+    if (isset($probados[$m]) || count($probados) >= 5) return '';
+    $probados[$m] = true;
+    list($t, $code, $msg) = gemini_una($key, $m, $payload, $timeout);
+    // Algunos modelos no aceptan apagar el "razonamiento": se reintenta sin esa opción
+    if ($t === '' && $code === 400 && isset($payload['generationConfig']['thinkingConfig'])) {
+      $p2 = $payload; unset($p2['generationConfig']['thinkingConfig']);
+      list($t, $code, $msg) = gemini_una($key, $m, $p2, $timeout);
+    }
+    $GLOBALS['GEMINI_DIAG'][] = "$m: HTTP $code" . ($t === '' ? " · $msg" : ' · ok');
+    if ($t === '') @error_log("[cobielle] $m http $code $msg");
+    return $t;
+  };
+  foreach ($modelos as $m) { $t = $intentar($m); if ($t !== '') return $t; }
+  foreach (modelos_disponibles($key) as $m) { $t = $intentar($m); if ($t !== '') return $t; }
   return '';
 }
